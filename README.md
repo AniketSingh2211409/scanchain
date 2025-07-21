@@ -1,169 +1,175 @@
-# 💬 SecureUnifiedChatApp
+💬 ScanChain
 
----
+Decentralized | Secure | Trust-Based | AI-Powered Messaging
 
-🔗 **Live Demo / Documentation:** [Coming Soon](Coming Soon)
+⸻
 
----
+🔗 Live Demo / Docs: Coming Soon
 
-A decentralized, secure, and trust-based unified chat application built on Ethereum blockchain using Solidity smart contracts and React frontend. Messages are scanned with AI-powered security checks before being sent and stored on-chain, ensuring threat detection and trust scoring for users.
+⸻
 
----
+A fully decentralized and secure chat application built on the Ethereum blockchain using Solidity smart contracts and a React-based frontend. It leverages AI-based threat detection and trust scoring to ensure user safety. Messages are scanned and stored on-chain to maintain integrity and reliability.
 
-## Table of Contents
+⸻
 
-- [Features](#features)
-- [Architecture](#architecture)
-- [Getting Started](#getting-started)
-- [Smart Contract](#smart-contract)
-- [Frontend](#frontend)
-- [Security & Trust](#security--trust)
-- [Events](#events)
-- [Contributing](#contributing)
-- [License](#license)
+📑 Table of Contents
+	•	Features
+	•	Architecture
+	•	Getting Started
+	•	Smart Contract
+	•	Frontend
+	•	Security & Trust
+	•	Events
+	•	Contributing
+	•	License
+	•	Contact
 
----
+⸻
 
-## Features
+✨ Features
+	•	✅ On-chain user registration (name, avatar)
+	•	👥 Friend management with mutual consent
+	•	🔒 Secure AI-scanned messaging (threat detection)
+	•	⚠ Block messages flagged as threats
+	•	🧠 Trust scoring system for reputation tracking
+	•	📝 Message content hashing for verification
+	•	📎 File attachment support
+	•	🔁 Read receipts, message status indicators
+	•	📱 Responsive React frontend
 
-- **User registration** with profile (name, avatar) on-chain
-- **Friend management** with bi-directional friendship on blockchain
-- **Secure messaging** with AI-based threat detection and trust scoring
-- Messages flagged as threats are blocked and senders penalized
-- Message content hashes stored on-chain for integrity and audit
-- Read receipts and message blocking based on security status
-- Chat conversations with timestamp and metadata
-- Frontend React interface with file attachment and security scanning
+⸻
 
----
+🏛 Architecture
 
-## Architecture
+🧾 Smart Contract (Solidity)
+	•	User, Message, Friend, and SecurityReport structs
+	•	Mappings for storing relationships and interactions
+	•	Functions:
+	•	registerUser(...)
+	•	addFriend(...)
+	•	sendSecureMessage(...)
+	•	updateSecurityReport(...)
+	•	markMessagesAsRead(...)
+	•	Trust system penalizes users for malicious content
 
-### Smart Contract (Solidity)
+💻 Frontend (React)
+	•	Built with Create React App
+	•	Integrated with Ethers.js/Web3.js
+	•	Handles wallet connection (MetaMask)
+	•	SecurityService scans content before sending
+	•	UI components:
+	•	ChatInterface
+	•	FriendsList
+	•	Chat
 
-- User, Message, Chat, and SecurityReport structs
-- Mappings for user data, chat messages, friends, and reports
-- Functions for registration, sending messages, adding friends, marking read
-- Trust score mechanism penalizes users sending harmful content
-- Security reports updated by contract owner (trusted AI service)
+⸻
 
-### Frontend (React)
+🚀 Getting Started
 
-- React app to interact with contract via Ethers.js/Web3
-- AI-powered SecurityService to scan messages/files before sending
-- UI components: ChatInterface, FriendsList, message input with file upload
-- Real-time chat with message status indicators and alerts
+🔧 Prerequisites
+	•	Node.js and npm
+	•	Ethereum wallet (MetaMask)
+	•	Solidity (>=0.8.0)
+	•	Hardhat or Remix for contract deployment
+	•	React app (create-react-app setup)
 
----
+⸻
 
-## Getting Started
+🛠 Installation & Setup
+	1.	Clone the Repository
 
-### Prerequisites
+git clone https://github.com/nipurkumar/ScanChain.git
+cd ScanChain
 
-- Node.js & npm/yarn
-- MetaMask or other Ethereum wallet
-- Local Ethereum node or testnet access (e.g., Hardhat, Ganache, Goerli)
-- Solidity compiler (>=0.8.0)
-- React environment setup (create-react-app or similar)
 
-### Installation
+	2.	Install Frontend Dependencies
 
-1. Clone the repo
-   ```bash
-   git clone https://github.com/nipurkumar/ScanChain.git
-   cd ScanChain
-   ```
+cd frontend
+npm install
 
-````
 
-2. Install frontend dependencies
+	3.	Deploy the Smart Contract
+	•	Use Hardhat/Truffle/Remix to deploy SecureUnifiedChatApp.sol
+	•	Note down the contract address and ABI
+	4.	Configure the Frontend
+	•	In .env file inside frontend, update:
 
-   ```bash
-   cd frontend
-   npm install
-   ```
+REACT_APP_CONTRACT_ADDRESS=0xYourDeployedAddress
+REACT_APP_NETWORK=goerli (or your custom network)
 
-3. Deploy the smart contract
-   Use Hardhat/Truffle or Remix IDE to deploy `ChatApp.sol`
-   Save the deployed contract address and ABI for frontend usage.
 
-4. Configure the frontend
+	5.	Start the App
 
-   * Update contract address and ABI in frontend config/context
-   * Connect your wallet to the deployed network
+npm start
 
-5. Run the React app
 
-   ```bash
-   npm start
-   ```
 
----
+⸻
 
-## Smart Contract
+📜 Smart Contract Overview
 
-* Solidity version: `^0.8.0`
-* Contract: `SecureUnifiedChatApp.sol`
-* Key functions:
+Contract Name: SecureUnifiedChatApp
 
-  * `registerUser(string name, string avatar)`
-  * `sendSecureMessage(address to, string content, string contentType, string contentHash, string securityStatus)`
-  * `addFriend(address friend)`
-  * `markMessagesAsRead(address otherUser)`
-  * `updateSecurityReport(string messageHash, bool isClean, string threatType, string aiProvider)`
+Key Functions:
 
----
+registerUser(string name, string avatar);
+sendSecureMessage(address to, string content, string contentType, string contentHash, string securityStatus);
+addFriend(address friend);
+markMessagesAsRead(address user);
+updateSecurityReport(string messageHash, bool isClean, string threatType, string aiProvider);
 
-## Frontend
 
-* React components:
+⸻
 
-  * `ChatInterface` — main chat UI with message input, security scanning, file attachments
-  * `FriendsList` — displays user’s friends
-  * `Chat` — main page managing state, fetching friends, messages, and rendering components
+🎨 Frontend Modules
+	•	ChatInterface: Full messaging UI with input, attachments
+	•	FriendsList: Displays friends and interactions
+	•	SecurityService: External AI-based scanning before message is sent
+	•	ContextProvider: Manages global state (wallet, contract, messages)
 
-* Security scanning handled by `SecurityService` util, integrates AI and pattern detection
+⸻
 
----
+🔐 Security & Trust
+	•	Uses AI service to scan content before submission to blockchain
+	•	Flags, blocks, and logs any threatening or spam messages
+	•	Trust score system lowers reliability for malicious users
+	•	Message hashes are stored for verification and audit
+	•	Only contract owner (AI service) can update threat records
 
-## Security & Trust
+⸻
 
-* Messages scanned with external AI security service before blockchain submission
-* Messages flagged as threats are blocked, replaced with alert text, and sender’s trust score decreases
-* Trust scores influence user reliability on the platform
-* Message hashes stored on-chain to verify content integrity
-* Contract owner can update security reports for audit and tracking
+⚙ Events Emitted
 
----
+UserRegistered(address userAddress, string name);
+MessageSent(address from, address to, string contentHash, string securityStatus);
+FriendAdded(address user, address friend);
+ThreatDetected(address from, address to, string threatType);
+SecurityScanCompleted(string messageHash, bool isClean);
 
-## Events
 
-* `UserRegistered(address userAddress, string name)`
-* `MessageSent(address from, address to, string contentHash, string securityStatus)`
-* `FriendAdded(address user, address friend)`
-* `ThreatDetected(address from, address to, string threatType)`
-* `SecurityScanCompleted(string messageHash, bool isClean)`
+⸻
 
----
+🤝 Contributing
 
-## Contributing
+Want to improve the project? Awesome!
+	•	Fork the repo
+	•	Make your changes
+	•	Open a Pull Request
 
-Contributions are welcome!
-Please fork the repository and open a pull request for any improvements or bug fixes.
+⸻
 
----
+📄 License
 
-## License
+MIT License — See the LICENSE file for full details.
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+⸻
 
----
+📬 Contact
 
-## Contact
+For support, queries, or collaboration:
+	•	GitHub Issues
+	•	Email: coming soon
 
-For questions or support, please open an issue or contact the maintainer.
+⸻
 
----
-
-*Built with ❤️ by \[Team ScanChain]*
-````
+Built with ❤ by Team ScanChain
