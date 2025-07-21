@@ -1,115 +1,169 @@
+# 💬 SecureUnifiedChatApp
 
-# Web3 Chat Application (DApp)
+---
 
-Building and Deploying a Web3 Chat Application (DApp) with Next.js, Hardhat, MetaMask, Solidity & Ethereum
+🔗 **Live Demo / Documentation:** [Coming Soon](Coming Soon)
 
-Embark on a journey into the decentralized world of communication with our Web3 Chat Application DApp. This cutting-edge platform leverages Next.js for front-end development, Hardhat for smart contract deployment, MetaMask for wallet integration, Solidity for smart contract development, and Ethereum for blockchain functionality.
+---
 
-Our Web3 Chat Application enables users to engage in secure and private conversations directly on the Ethereum blockchain. By utilizing decentralized technologies, we ensure that user data remains encrypted and inaccessible to third parties, offering a level of privacy and security unmatched by centralized messaging platforms
+A decentralized, secure, and trust-based unified chat application built on Ethereum blockchain using Solidity smart contracts and React frontend. Messages are scanned with AI-powered security checks before being sent and stored on-chain, ensuring threat detection and trust scoring for users.
 
-## Project Overview
+---
 
-![alt text](https://www.daulathussain.com/wp-content/uploads/2023/04/blockchain-chat-dapp.jpg)
+## Table of Contents
 
-## Instruction
+- [Features](#features)
+- [Architecture](#architecture)
+- [Getting Started](#getting-started)
+- [Smart Contract](#smart-contract)
+- [Frontend](#frontend)
+- [Security & Trust](#security--trust)
+- [Events](#events)
+- [Contributing](#contributing)
+- [License](#license)
 
-Kindly follow the following Instructions to run the project in your system and install the necessary requirements
+---
 
+## Features
 
-- [Final Source Code](https://www.theblockchaincoders.com/sourceCode/blockchain-chat-dapp-project-source-code)
+- **User registration** with profile (name, avatar) on-chain
+- **Friend management** with bi-directional friendship on blockchain
+- **Secure messaging** with AI-based threat detection and trust scoring
+- Messages flagged as threats are blocked and senders penalized
+- Message content hashes stored on-chain for integrity and audit
+- Read receipts and message blocking based on security status
+- Chat conversations with timestamp and metadata
+- Frontend React interface with file attachment and security scanning
 
-#### Setup Video
-- [Final Code Setup video](https://youtu.be/lURReDp5CR8?si=coLXYfZ0DL7GSihk)
+---
 
-```https://code.visualstudio.com/download
-  WATCH: Setup & Demo Of Project
-```
+## Architecture
 
-#### Install Vs Code Editor
+### Smart Contract (Solidity)
 
-```https://code.visualstudio.com/download
-  GET: VsCode Editor
-```
+- User, Message, Chat, and SecurityReport structs
+- Mappings for user data, chat messages, friends, and reports
+- Functions for registration, sending messages, adding friends, marking read
+- Trust score mechanism penalizes users sending harmful content
+- Security reports updated by contract owner (trusted AI service)
 
-#### NodeJs & NPM Version
+### Frontend (React)
 
-```https://nodejs.org/en/download
-  NodeJs: v18.12.1
-  NPM: 8.19.2
-```
+- React app to interact with contract via Ethers.js/Web3
+- AI-powered SecurityService to scan messages/files before sending
+- UI components: ChatInterface, FriendsList, message input with file upload
+- Real-time chat with message status indicators and alerts
 
-#### Clone Starter File
+---
 
-```https://github.com/daulathussain/Airdrop-Crypto-Starter-File
-  GET: Project Starter File Download
-```
+## Getting Started
 
+### Prerequisites
 
-All you need to follow the complete project and follow the instructions which are explained in the tutorial by Daulat
+- Node.js & npm/yarn
+- MetaMask or other Ethereum wallet
+- Local Ethereum node or testnet access (e.g., Hardhat, Ganache, Goerli)
+- Solidity compiler (>=0.8.0)
+- React environment setup (create-react-app or similar)
 
-## Final Code Instruction
+### Installation
 
-If you download the final source code then you can follow the following instructions to run the Dapp successfully
+1. Clone the repo
+   ```bash
+   git clone https://github.com/nipurkumar/ScanChain.git
+   cd ScanChain
+   ```
 
-#### Setup Video
+````
 
-```https://code.visualstudio.com/download
-  WATCH: Setup & Demo Of Project
-```
+2. Install frontend dependencies
 
-#### Final Source Code
+   ```bash
+   cd frontend
+   npm install
+   ```
 
-```https://www.theblockchaincoders.com/SourceCode
-  Download the Final Source Code
-```
+3. Deploy the smart contract
+   Use Hardhat/Truffle or Remix IDE to deploy `ChatApp.sol`
+   Save the deployed contract address and ABI for frontend usage.
 
-#### Install Vs Code Editor
+4. Configure the frontend
 
-```https://code.visualstudio.com/download
-  GET: VsCode Editor
-```
+   * Update contract address and ABI in frontend config/context
+   * Connect your wallet to the deployed network
 
-#### NodeJs & NPM Version
+5. Run the React app
 
-```https://nodejs.org/en/download
-  NodeJs: v18.12.1
-  NPM: 8.19.2
-```
+   ```bash
+   npm start
+   ```
 
+---
 
-#### Test Faucets
+## Smart Contract
 
-Alchemy will provide you with some free test faucets which you can transfer to your wallet address for deploying the contract
+* Solidity version: `^0.8.0`
+* Contract: `SecureUnifiedChatApp.sol`
+* Key functions:
 
-```https://www.alchemy.com/faucets
-  Get: Free Test Faucets
-```
+  * `registerUser(string name, string avatar)`
+  * `sendSecureMessage(address to, string content, string contentType, string contentHash, string securityStatus)`
+  * `addFriend(address friend)`
+  * `markMessagesAsRead(address otherUser)`
+  * `updateSecurityReport(string messageHash, bool isClean, string threatType, string aiProvider)`
 
-#### RemixID
+---
 
-We are using RemixID for deploying the contract and generation of the ABI in the project, but you can use any other tools like Hardhat, etc.
+## Frontend
 
-```https://remix-project.org
-  OPEN: RemixID
-```
+* React components:
 
-#### Polygon Mumbai
+  * `ChatInterface` — main chat UI with message input, security scanning, file attachments
+  * `FriendsList` — displays user’s friends
+  * `Chat` — main page managing state, fetching friends, messages, and rendering components
 
-```https://mumbai.polygonscan.com/
-  OPEN: Polygon Mumbai
-```
+* Security scanning handled by `SecurityService` util, integrates AI and pattern detection
 
-## Important Links
+---
 
-- [Get Pro Blockchain Developer Course](https://www.theblockchaincoders.com/pro-nft-marketplace)
-- [Support Creator](https://bit.ly/Support-Creator)
-- [All Projects Source Code](https://www.theblockchaincoders.com/SourceCode)
+## Security & Trust
 
+* Messages scanned with external AI security service before blockchain submission
+* Messages flagged as threats are blocked, replaced with alert text, and sender’s trust score decreases
+* Trust scores influence user reliability on the platform
+* Message hashes stored on-chain to verify content integrity
+* Contract owner can update security reports for audit and tracking
 
-## Authors
+---
 
-- [@theblockchaincoders.com](https://www.theblockchaincoders.com/)
-- [@consultancy](https://www.theblockchaincoders.com/consultancy)
-- [@youtube](https://www.youtube.com/@daulathussain)
+## Events
 
+* `UserRegistered(address userAddress, string name)`
+* `MessageSent(address from, address to, string contentHash, string securityStatus)`
+* `FriendAdded(address user, address friend)`
+* `ThreatDetected(address from, address to, string threatType)`
+* `SecurityScanCompleted(string messageHash, bool isClean)`
 
+---
+
+## Contributing
+
+Contributions are welcome!
+Please fork the repository and open a pull request for any improvements or bug fixes.
+
+---
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+---
+
+## Contact
+
+For questions or support, please open an issue or contact the maintainer.
+
+---
+
+*Built with ❤️ by \[Team ScanChain]*
+````
